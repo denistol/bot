@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, useTransition } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   addMagnet,
   formatBytes,
@@ -21,7 +21,6 @@ export default function App() {
   const [status, setStatus] = useState<TorrentStatus | null>(null);
   const [mode, setMode] = useState<"copy" | "transcode">("copy");
   const [waitingForMedia, setWaitingForMedia] = useState(false);
-  const [isPending, startTransition] = useTransition();
   const videoRef = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
@@ -48,9 +47,6 @@ export default function App() {
     setSelected(null);
     setStatus(null);
     setStage("resolving");
-    startTransition(() => {
-      /* keep UI responsive while resolving */
-    });
     try {
       const info = await addMagnet(magnet);
       setTorrent(info);
@@ -105,10 +101,10 @@ export default function App() {
           <button
             className="btn btn--primary"
             type="button"
-            disabled={!magnet.trim() || stage === "resolving" || isPending}
-            onClick={onResolve}
+            disabled={!magnet.trim() || stage === "resolving"}
+            onClick={() => void onResolve()}
           >
-            {stage === "resolving" || isPending ? "Fetching metadata…" : "Resolve torrent"}
+            {stage === "resolving" ? "Fetching metadata…" : "Resolve torrent"}
           </button>
           {(stage === "ready" || stage === "playing") && (
             <button
@@ -129,7 +125,7 @@ export default function App() {
 
         {error && <p className="error">{error}</p>}
 
-        {(stage === "resolving" || isPending) && (
+        {stage === "resolving" && (
           <div className="loader" role="status">
             <span className="loader__dot" aria-hidden />
             Waiting for torrent metadata…
