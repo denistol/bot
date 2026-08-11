@@ -8,3 +8,4 @@ dist/
 downloads/
 .tmp/
 *.torrent
+*.tsbuildinfo
