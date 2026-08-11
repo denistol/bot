@@ -1,0 +1,18 @@
+{
+  "name": "magflow",
+  "private": true,
+  "workspaces": ["server", "client"],
+  "scripts": {
+    "postinstall": "bash scripts/ensure-native.sh",
+    "dev": "bun run --filter '*' dev",
+    "dev:server": "bun run --filter server dev",
+    "dev:client": "bun run --filter client dev",
+    "build": "bun run --filter client build && bun run --filter server build",
+    "start": "bun run --filter server start",
+    "typecheck": "bun run --filter '*' typecheck"
+  },
+  "trustedDependencies": [
+    "node-datachannel",
+    "esbuild"
+  ]
+}

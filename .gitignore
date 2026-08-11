@@ -1,5 +1,11 @@
-build/*
-CMakeFiles
-.vscode
-*.jpg
-opencv_world4100.dll
+node_modules/
+dist/
+.turbo/
+*.log
+.env
+.env.local
+.DS_Store
+downloads/
+.tmp/
+*.torrent
+*.tsbuildinfo
